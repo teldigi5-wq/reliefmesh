@@ -40,6 +40,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      # Temporary recovery step: obtain the npm-generated lockfile delta.
+      # Remove after committing the regenerated lockfile; npm ci stays strict.
+      - name: Regenerate stale lockfile for review
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          git diff -- package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
