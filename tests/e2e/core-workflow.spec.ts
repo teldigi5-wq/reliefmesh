@@ -29,6 +29,16 @@ test.beforeEach(({ page }) => {
       console.log("\n[BROWSER CONSOLE ERROR]", msg.text());
     }
   });
+
+  // A fresh browser has not made a cookie choice. Exercise the real UI,
+  // retaining essential session cookies without optional preferences.
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Necessary only", exact: true }).click();
+  await expect(page.getByRole("complementary", { name: "Cookie settings" })).toBeHidden();
+  const consent = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "reliefmesh_cookie_choice"
+  );
+  expect(consent?.value).toBe("necessary");
 });
 
 async function login(page: Page, email: string) {
