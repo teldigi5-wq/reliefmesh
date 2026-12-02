@@ -20,7 +20,7 @@ const PASSWORD = "Password123!";
 // Temporary diagnostics: surface any browser-side JS error or console.error
 // directly in the terminal running `npm run test:e2e`, since a silent client
 // exception otherwise just looks like "nothing happened" from the test side.
-test.beforeEach(({ page }) => {
+test.beforeEach(async ({ page }) => {
   page.on("pageerror", (err) => {
     console.log("\n[BROWSER PAGE ERROR]", err.message, "\n", err.stack);
   });
@@ -29,6 +29,16 @@ test.beforeEach(({ page }) => {
       console.log("\n[BROWSER CONSOLE ERROR]", msg.text());
     }
   });
+
+  // A fresh browser has not made a cookie choice. Exercise the real UI,
+  // retaining essential session cookies without optional preferences.
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Necessary only", exact: true }).click();
+  await expect(page.getByRole("complementary", { name: "Cookie settings" })).toBeHidden();
+  const consent = (await page.context().cookies()).find(
+    (cookie) => cookie.name === "reliefmesh_cookie_choice"
+  );
+  expect(consent?.value).toBe("necessary");
 });
 
 async function login(page: Page, email: string) {
