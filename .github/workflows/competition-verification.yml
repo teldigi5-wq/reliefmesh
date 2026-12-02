@@ -1,0 +1,72 @@
+name: ReliefMesh competition verification
+on:
+  push:
+    branches: ['competition/reliefmesh-readiness', main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reliefmesh-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: reliefmesh
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: reliefmesh_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U reliefmesh -d reliefmesh_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://reliefmesh:ci-only-password@localhost:5432/reliefmesh_ci?schema=public
+      AUTH_SECRET: ci-only-not-a-production-secret-111111111111
+      GUARDIAN_DEVICE_API_SECRET: ci-only-device-secret-222222222222222222
+      WHATSAPP_SOS_INGEST_SECRET: ci-only-whatsapp-secret-333333333333333333
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run prisma:deploy
+      - run: npm run prisma:seed
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests against isolated PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start > "$RUNNER_TEMP/reliefmesh-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/login >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/login >/dev/null
+          npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-diagnostics
+          path: |
+            ${{ runner.temp }}/reliefmesh-server.log
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
