@@ -20,7 +20,7 @@ const PASSWORD = "Password123!";
 // Temporary diagnostics: surface any browser-side JS error or console.error
 // directly in the terminal running `npm run test:e2e`, since a silent client
 // exception otherwise just looks like "nothing happened" from the test side.
-test.beforeEach(({ page }) => {
+test.beforeEach(async ({ page }) => {
   page.on("pageerror", (err) => {
     console.log("\n[BROWSER PAGE ERROR]", err.message, "\n", err.stack);
   });
