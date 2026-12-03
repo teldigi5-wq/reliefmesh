@@ -1,15 +1,36 @@
+<div align="center">
+
 # ReliefMesh
 
-Disaster-management and emergency-response coordination platform connecting
-citizens, operators, responders and organisations.
+### Disaster response coordination for Sri Lanka: from a citizen's SOS to a closed incident
 
-Status: **Days 1–4 of the build schedule complete.** Auth/roles, the full
-incident lifecycle (report → verify → assign → respond → resolve → close),
-the interactive map, volunteer registration, resource allocation, Guardian
-device monitoring (simulated), in-app notifications, dashboard charts, rate
-limiting + audit logging, and a Playwright e2e suite are all in and working
-against a real database — see `docs/ROADMAP.md` for exactly what's done
-versus what's intentionally left (a mobile-screen pass, demo prep).
+**Next.js 14 · TypeScript (strict) · PostgreSQL · Prisma · Tailwind · Vitest · Playwright**
+
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma-4169E1?logo=postgresql&logoColor=white)
+![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white)
+
+[Stack](#stack) · [Run it](#1-install-dependencies) · [Roles](#roles) · [Security notes](#security-notes) · [Roadmap](docs/ROADMAP.md)
+
+</div>
+
+---
+
+> **In one line:** one platform that links citizens, operators, responders and organisations, so every emergency moves through a clear lifecycle (**report → verify → assign → respond → resolve → close**) with a full audit trail.
+
+| Problem | What ReliefMesh does |
+|---|---|
+| Emergency reports arrive scattered and unverified | One intake, operator verification, live incident map |
+| Responders and resources are assigned ad hoc | Role-based assignment, volunteer registry, resource allocation |
+| No record of who did what | Audit logging, rate limiting, custom bcrypt + signed-JWT auth |
+| Field devices go unmonitored | Guardian SOS device monitoring (simulated in this build) |
+
+**Founder project** by [Poojana Kaveesh Sellahewa](https://poojana-portfolio.vercel.app/) (team APEX ONE), pitched at Problem Hunt 2026.
+
+**Status:** Days 1–4 of the build schedule are complete. Auth and roles, the full incident lifecycle, the map, volunteers, resource allocation, notifications, dashboard charts and a Playwright e2e suite all run against a real database. See `docs/ROADMAP.md` for what is done and what is still to come (a mobile-screen pass and demo prep).
+
+---
 
 ## Stack
 
