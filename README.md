@@ -12,6 +12,7 @@
 ![Expo](https://img.shields.io/badge/Mobile-Expo%20SDK%2058-000020?logo=expo&logoColor=white)
 ![Vitest](https://img.shields.io/badge/unit-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
 [Overview](#overview) · [Architecture](#architecture) · [Getting started](#getting-started) · [Challenges](#engineering-challenges-and-how-we-solved-them) · [Roadmap](#roadmap) · [Security](#security)
 
@@ -36,7 +37,7 @@ It covers all kinds of disasters, natural and human-made, not only floods.
 | No record of who did what | An audit row for every sensitive action, plus rate limiting and custom bcrypt + signed-JWT auth |
 | Households without smartphones are left out | The Guardian SOS concept, with keypad-phone and BLE button access paths (simulated in this build) |
 
-**Founder project** by [Poojana Kaveesh Sellahewa](https://poojana-portfolio.vercel.app/), team **APEX ONE**. Pitched at **Problem Hunt 2026**.
+**Concept project** by [Poojana Kaveesh Sellahewa](https://poojana-portfolio.vercel.app/), presented at **Problem Hunt 2026**.
 
 ## Key features
 
@@ -267,6 +268,10 @@ Found a vulnerability? Please open a private security advisory rather than a pub
 | [KEYPAD_PHONE_ACCESS](docs/KEYPAD_PHONE_ACCESS.md) | Access for households without smartphones |
 | [RESILIENCE_LAB](docs/RESILIENCE_LAB.md) | Power budget and disaster communications |
 | [ROADMAP](docs/ROADMAP.md) | Day-by-day build log and plan |
+
+## License
+
+[MIT](LICENSE) © 2026 Poojana Kaveesh Sellahewa
 
 ---
 
